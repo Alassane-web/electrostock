@@ -1,4 +1,4 @@
-const CACHE_NAME = 'electrostock-v20';
+const CACHE_NAME = 'electrostock-v21';
 const APP_SHELL = [
   './',
   './index.html',

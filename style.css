@@ -360,6 +360,31 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px s
   .app-footer { gap: 8px; font-size: 8px; }
   .nav-item { font-size: 9px; }
 }
+@supports (-webkit-touch-callout: none) {
+  @media (display-mode: standalone) {
+    .topbar {
+      position: sticky;
+      z-index: 1000;
+      top: 0;
+      height: auto;
+      padding-top: max(48px, calc(env(safe-area-inset-top) + 14px)) !important;
+      padding-bottom: 14px !important;
+      background: #fff !important;
+      background-color: #fff !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+    }
+    .topbar-actions button {
+      min-width: 40px;
+      min-height: 40px;
+      cursor: pointer;
+      pointer-events: auto;
+    }
+    .auth-screen {
+      padding-top: max(48px, calc(env(safe-area-inset-top) + 20px));
+    }
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
 }
