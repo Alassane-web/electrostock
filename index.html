@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b1220">
+  <meta name="description" content="ElectroStock — gérez votre stock de boutique électronique, même hors ligne.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="ElectroStock">
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="stylesheet" href="./style.css">
+  <title>ElectroStock — Gestion de stock</title>
+</head>
+<body>
+  <main id="app" class="app-root" aria-live="polite">
+    <section id="activation-screen" class="auth-screen hidden" aria-labelledby="activation-title">
+      <div class="auth-card">
+        <button id="activation-logo" class="brand-mark activation-logo" type="button" aria-label="Logo ElectroStock, accès vendeur">
+          <img src="./icon-192.png" alt="">
+        </button>
+        <p class="eyebrow">GESTION DE STOCK HORS LIGNE</p>
+        <h1 id="activation-title" class="activation-heading">ElectroStock</h1>
+        <p class="auth-intro">Activez votre licence pour commencer à gérer votre boutique.</p>
+        <div class="device-code-box">
+          <span class="field-label">VOTRE CODE APPAREIL</span>
+          <strong id="device-code">ELEC-0000</strong>
+          <button id="copy-device-code" class="button button-soft button-small" type="button">Copier le code</button>
+        </div>
+        <form id="activation-form" class="form-stack">
+          <label for="license-key">Clé d'activation</label>
+          <input id="license-key" name="license" type="text" placeholder="ES1-…" maxlength="400" autocomplete="off" spellcheck="false" required>
+          <button class="button button-primary button-wide" type="submit">Activer ElectroStock <span aria-hidden="true">→</span></button>
+          <p id="activation-message" class="form-message" role="status"></p>
+        </form>
+        <p class="offline-note"><span class="status-dot"></span> Activation effectuée sans connexion Internet</p>
+      </div>
+    </section>
+
+    <section id="setup-screen" class="auth-screen hidden" aria-labelledby="setup-title">
+      <div class="auth-card auth-card-wide">
+        <img class="brand-mark auth-brand-image" src="./electrostock-logo.jpeg" alt="ElectroStock — Boutique et magasin">
+        <p class="eyebrow">VOTRE ESPACE DE TRAVAIL</p>
+        <h1 id="setup-title">Configurez votre boutique</h1>
+        <p class="auth-intro">Créez votre accès sécurisé. Vos données restent sur cet appareil.</p>
+        <form id="setup-form" class="form-stack">
+          <label for="shop-name">Nom de la boutique <span class="optional">Facultatif</span></label>
+          <input id="shop-name" name="shop" type="text" maxlength="60" placeholder="ElectroStock" autocomplete="organization">
+          <label for="setup-username">Identifiant</label>
+          <input id="setup-username" name="username" type="text" maxlength="40" autocomplete="username" required>
+          <label for="setup-password">Mot de passe <span class="optional">4 caractères minimum</span></label>
+          <div class="password-wrap">
+            <input id="setup-password" name="password" type="password" minlength="4" autocomplete="new-password" required>
+            <button class="password-toggle" type="button" data-toggle-password="setup-password" aria-label="Afficher le mot de passe">Afficher</button>
+          </div>
+          <label for="setup-confirm">Confirmer le mot de passe</label>
+          <input id="setup-confirm" name="confirm" type="password" minlength="4" autocomplete="new-password" required>
+          <button class="button button-primary button-wide" type="submit">Créer mon espace <span aria-hidden="true">→</span></button>
+          <p id="setup-message" class="form-message" role="status"></p>
+        </form>
+      </div>
+    </section>
+
+    <section id="recovery-screen" class="auth-screen hidden" aria-labelledby="recovery-title">
+      <div class="auth-card auth-card-wide">
+        <img class="brand-mark auth-brand-image" src="./electrostock-logo.jpeg" alt="ElectroStock — Boutique et magasin">
+        <p class="eyebrow">RÉCUPÉRATION SANS INTERNET</p>
+        <h1 id="recovery-title">Mot de passe oublié ?</h1>
+        <p class="auth-intro">Saisissez votre code de secours puis choisissez un nouveau mot de passe.</p>
+        <form id="recovery-form" class="form-stack">
+          <label for="recovery-code">Code de secours</label>
+          <input id="recovery-code" type="text" autocomplete="off" placeholder="SEC-0000" required>
+          <label for="recovery-password">Nouveau mot de passe <span class="optional">4 caractères minimum</span></label>
+          <div class="password-wrap">
+            <input id="recovery-password" type="password" minlength="4" autocomplete="new-password" required>
+            <button class="password-toggle" type="button" data-toggle-password="recovery-password" aria-label="Afficher le mot de passe">Afficher</button>
+          </div>
+          <label for="recovery-confirm">Confirmer le mot de passe</label>
+          <input id="recovery-confirm" type="password" minlength="4" autocomplete="new-password" required>
+          <button class="button button-primary button-wide" type="submit">Réinitialiser le mot de passe</button>
+          <button id="back-to-login" class="text-button" type="button">Retour à la connexion</button>
+          <p id="recovery-message" class="form-message" role="status"></p>
+        </form>
+      </div>
+    </section>
+
+    <section id="login-screen" class="auth-screen hidden" aria-labelledby="login-title">
+      <div class="auth-card auth-card-wide login-auth-card">
+        <img class="brand-mark auth-brand-image" src="./electrostock-logo.jpeg" alt="ElectroStock — Boutique et magasin">
+        <p class="eyebrow">VOTRE BOUTIQUE, EN TOUTE SIMPLICITÉ</p>
+        <h1 id="login-title">Bon retour<span class="period">.</span></h1>
+        <p id="login-shop-name" class="auth-intro">Connectez-vous pour accéder à votre stock.</p>
+        <form id="login-form" class="form-stack">
+          <label for="login-username">Identifiant</label>
+          <input id="login-username" type="text" autocomplete="username" required>
+          <label for="login-password">Mot de passe</label>
+          <div class="password-wrap">
+            <input id="login-password" type="password" autocomplete="current-password" required>
+            <button class="password-toggle" type="button" data-toggle-password="login-password" aria-label="Afficher le mot de passe">Afficher</button>
+          </div>
+          <button class="button button-primary button-wide" type="submit">Se connecter <span aria-hidden="true">→</span></button>
+          <button id="forgot-password" class="text-button" type="button">Mot de passe oublié ?</button>
+          <p id="login-message" class="form-message" role="status"></p>
+        </form>
+        <p class="offline-note"><span class="status-dot"></span> Vos données sont stockées sur cet appareil</p>
+        <section class="developer-card" aria-label="Conception et développement">
+          <p>CONCEPTION &amp; DÉVELOPPEMENT</p>
+          <strong>Alhassane Doucoure</strong>
+          <a href="tel:+22374824195"><span aria-hidden="true">☎</span> +223 74 82 41 95</a>
+        </section>
+      </div>
+    </section>
+
+    <section id="recovery-code-screen" class="auth-screen hidden" aria-labelledby="recovery-code-title">
+      <div class="auth-card">
+        <img class="brand-mark auth-brand-image" src="./electrostock-logo.jpeg" alt="ElectroStock — Boutique et magasin">
+        <p class="eyebrow">DERNIÈRE ÉTAPE</p>
+        <h1 id="recovery-code-title">Votre code de secours</h1>
+        <p class="auth-intro">Notez précieusement ce code sur papier ou en lieu sûr : c'est votre seul moyen de réinitialiser votre mot de passe sans Internet si vous l'oubliez.</p>
+        <div class="recovery-code-display">
+          <strong id="new-recovery-code">SEC-0000</strong>
+          <button id="copy-recovery-code" class="button button-soft button-small" type="button">Copier le code</button>
+        </div>
+        <button id="acknowledge-recovery" class="button button-primary button-wide" type="button">J'ai noté mon code de secours, accéder au stock</button>
+      </div>
+    </section>
+
+    <div id="main-screen" class="hidden">
+      <header class="topbar">
+        <a class="topbar-brand" href="#" aria-label="ElectroStock, accueil">
+          <img class="brand-mark brand-mark-small" src="./icon-192.png" alt="">
+          <span><strong id="header-shop-name">ElectroStock</strong><small>GESTION DE STOCK</small></span>
+        </a>
+        <div class="topbar-actions">
+          <span class="offline-pill"><span class="status-dot"></span> Hors ligne</span>
+          <button id="counter-mode-toggle" class="button button-outline button-small counter-mode-toggle" type="button" aria-label="Masquer les prix d'achat" title="Mode Comptoir" aria-pressed="false">
+            <span id="price-mode-icon" aria-hidden="true">👁️</span><span class="counter-mode-label">Prix d'achat</span>
+          </button>
+          <button id="lock-button" class="button button-outline button-small" type="button"><span aria-hidden="true">🔒</span> Verrouiller</button>
+        </div>
+      </header>
+
+      <main class="main-content">
+        <div class="page-heading">
+          <div>
+            <p class="eyebrow" id="page-eyebrow">VUE D'ENSEMBLE</p>
+            <h1 id="page-title">Votre stock<span class="period">.</span></h1>
+          </div>
+          <span class="today-label" id="today-label"></span>
+        </div>
+
+        <section id="backup-reminder" class="backup-reminder hidden" aria-label="Rappel de sauvegarde">
+          <span class="reminder-icon" aria-hidden="true">↗</span>
+          <div><strong>Une sauvegarde, l'esprit tranquille.</strong><p>Protégez vos données en exportant une copie.</p></div>
+          <button id="reminder-export" class="button button-dark button-small" type="button">Sauvegarder maintenant</button>
+          <button id="dismiss-reminder" class="icon-button reminder-close" type="button" aria-label="Fermer">×</button>
+        </section>
+
+        <section id="stock-pane" class="tab-pane" aria-label="Stock">
+          <div class="stats-grid">
+            <article class="stat-card"><div class="stat-heading"><span>Références</span><span class="stat-icon stat-blue">▤</span></div><strong id="reference-count">0</strong><small>Articles différents</small></article>
+            <article class="stat-card"><div class="stat-heading"><span>Quantité en stock</span><span class="stat-icon stat-green">▦</span></div><strong id="quantity-count">0</strong><small>Unités disponibles</small></article>
+            <article class="stat-card stat-value"><div class="stat-heading"><span>Valeur d'achat</span><span class="stat-icon stat-orange">◇</span></div><strong id="stock-value">0 FCFA</strong><small>Sur les prix renseignés</small></article>
+          </div>
+
+          <div class="section-heading stock-toolbar">
+            <div><h2>Inventaire</h2><p>Retrouvez et gérez vos articles</p></div>
+            <div class="stock-tools">
+              <label class="search-box" for="stock-search"><span aria-hidden="true">⌕</span><input id="stock-search" type="search" placeholder="Rechercher un article..." autocomplete="off"><kbd>⌘ K</kbd></label>
+              <button id="low-stock-toggle" class="filter-chip" type="button" aria-pressed="false">
+                <span>Stock faible (≤ 3)</span><strong id="low-stock-count">0</strong>
+              </button>
+            </div>
+          </div>
+          <div id="product-list" class="product-list"></div>
+          <div id="empty-stock" class="empty-state hidden">
+            <span class="empty-illustration" aria-hidden="true">▤</span>
+            <h3>Votre inventaire est vide</h3>
+            <p>Ajoutez votre premier article pour commencer à suivre votre stock.</p>
+            <button class="button button-primary" type="button" data-go-tab="new">Ajouter un article <span aria-hidden="true">→</span></button>
+          </div>
+          <div class="backup-actions">
+            <div><strong>Sauvegarde de vos données</strong><p>Exportez ou restaurez votre inventaire à tout moment.</p></div>
+            <div class="backup-buttons">
+              <button id="export-button" class="button button-outline" type="button"><span aria-hidden="true">↥</span> Exporter sauvegarde (.json)</button>
+              <button id="import-button" class="button button-outline" type="button"><span aria-hidden="true">↧</span> Importer / Restaurer (.json)</button>
+              <input id="import-file" type="file" accept=".json,application/json" hidden>
+            </div>
+          </div>
+        </section>
+
+        <section id="movement-pane" class="tab-pane hidden" aria-label="Arrivage et vente">
+          <section class="daily-summary" aria-label="Bilan financier du jour">
+            <div class="daily-summary-item"><span>Ventes du jour</span><strong id="daily-sales">0 FCFA</strong></div>
+            <div class="daily-summary-item"><span>Bénéfice du jour</span><strong id="daily-profit">---</strong></div>
+          </section>
+          <div class="movement-layout">
+            <div class="panel movement-form-panel">
+              <div class="section-heading"><div><h2>Enregistrer un mouvement</h2><p>Suivez chaque entrée et sortie de votre stock.</p></div></div>
+              <label class="field-label" for="movement-product-search">Rechercher un produit</label>
+              <input id="movement-product-search" class="movement-product-search" type="search" placeholder="Nom, modèle ou catégorie" autocomplete="off">
+              <label class="field-label" for="movement-product">Article concerné</label>
+              <select id="movement-product" class="product-select" required></select>
+              <div id="selected-product-preview" class="selected-product-preview"></div>
+              <div class="movement-switch" role="group" aria-label="Type de mouvement">
+                <button id="type-in" class="movement-type is-active type-in" type="button" data-type="in"><span>＋</span><span><strong>ARRIVAGE</strong><small>Entrée en stock</small></span></button>
+                <button id="type-out" class="movement-type type-out" type="button" data-type="out"><span>－</span><span><strong>VENTE</strong><small>Sortie de stock</small></span></button>
+              </div>
+              <form id="movement-form" class="form-stack compact-stack">
+                <label for="movement-quantity">Quantité</label>
+                <div class="quantity-control">
+                  <input id="movement-quantity" type="number" min="1" step="1" inputmode="numeric" placeholder="0" required>
+                  <div class="quantity-steps"><button type="button" data-add-quantity="1">+1</button><button type="button" data-add-quantity="5">+5</button><button type="button" data-add-quantity="10">+10</button></div>
+                </div>
+                <div id="sale-fields" class="conditional-fields hidden">
+                  <label for="sale-customer-name">Nom du client <span class="optional">Facultatif</span></label>
+                  <input id="sale-customer-name" type="text" maxlength="60" autocomplete="off" placeholder="Ex. Awa Traoré">
+                  <label for="sale-price">Prix de vente unitaire <span class="currency-label">FCFA</span></label>
+                  <input id="sale-price" type="number" min="0" step="1" inputmode="numeric" placeholder="Ex. 25 000">
+                  <div id="loss-warning" class="loss-warning hidden" role="status"></div>
+                  <div class="sale-total"><span>Montant total de la vente</span><strong id="sale-total">0 FCFA</strong></div>
+                </div>
+                <div id="arrival-fields" class="conditional-fields">
+                  <label for="arrival-price">Prix d'achat unitaire <span class="optional">Facultatif · FCFA</span></label>
+                  <input id="arrival-price" type="number" min="0" step="1" inputmode="numeric" placeholder="Ne pas modifier">
+                </div>
+                <p id="movement-message" class="form-message" role="status"></p>
+                <button id="validate-movement" class="button button-primary button-wide" type="submit">Valider l'arrivage <span aria-hidden="true">→</span></button>
+              </form>
+              <section id="sale-cart-panel" class="sale-cart-panel hidden" aria-labelledby="sale-cart-title">
+                <div class="sale-cart-heading"><div><h3 id="sale-cart-title">Panier du client</h3><p id="sale-cart-empty">Ajoutez un ou plusieurs produits à cette vente.</p></div><span id="sale-cart-count" class="sale-cart-count">0 article</span></div>
+                <div id="sale-cart-list" class="sale-cart-list"></div>
+                <div class="sale-total sale-cart-total"><span>Total de la vente</span><strong id="sale-cart-total">0 FCFA</strong></div>
+                <div class="sale-cart-actions">
+                  <button id="clear-sale-cart" class="button button-outline button-small" type="button">Vider le panier</button>
+                  <button id="complete-sale" class="button button-primary" type="button" disabled>Valider la vente complète <span aria-hidden="true">→</span></button>
+                </div>
+              </section>
+            </div>
+            <aside class="panel recent-panel">
+              <div class="section-heading"><div><h2>Activité récente</h2><p>Vos 10 derniers mouvements</p></div><span class="activity-mark">●</span></div>
+              <div id="movement-list" class="movement-list"></div>
+              <div id="empty-movements" class="empty-inline hidden"><span>▧</span><p>Aucun mouvement pour le moment.</p></div>
+            </aside>
+          </div>
+        </section>
+
+        <section id="new-pane" class="tab-pane hidden" aria-label="Nouvel article">
+          <div class="new-item-layout">
+            <div class="panel item-form-panel">
+              <div class="section-heading"><div><h2>Ajouter un article</h2><p>Renseignez les informations de votre produit.</p></div><span class="step-indicator">01 <i>/ 01</i></span></div>
+              <form id="product-form" class="form-stack product-form">
+                <div class="photo-field">
+                  <div class="photo-preview-wrap"><img id="new-photo-preview" class="photo-preview hidden" alt="Aperçu de l'article"><span id="new-photo-placeholder" class="photo-placeholder" aria-hidden="true">▧</span></div>
+                  <div><label class="field-label" for="new-photo">Photo de l'article <span class="optional">Facultatif</span></label><p>Une photo claire aide à identifier rapidement le produit.</p><label class="button button-soft upload-button" for="new-photo">＋ Prendre une photo / Galerie</label><input id="new-photo" type="file" accept="image/*" capture="environment" hidden><button id="remove-new-photo" class="text-button hidden" type="button">Supprimer la photo</button></div>
+                </div>
+                <label for="product-name">Nom de l'article <span class="required-mark">*</span></label>
+                <input id="product-name" type="text" maxlength="100" placeholder="Ex. iPhone 13 Pro 128Go" required>
+                <label for="product-category">Catégorie</label>
+                <div class="category-select-row"><select id="product-category" class="product-select"></select><button class="button button-outline button-small" type="button" data-add-category>＋ Créer</button></div>
+                <label for="product-location">Emplacement / Vitrine <span class="optional">Facultatif</span></label>
+                <input id="product-location" type="text" maxlength="60" placeholder="Ex. Vitrine A, Tiroir 04">
+                <div class="form-columns">
+                  <div><label for="product-cost">Prix d'achat unitaire <span class="optional">FCFA · Facultatif</span></label><input id="product-cost" type="number" min="0" step="1" inputmode="numeric" placeholder="Ex. 180 000"></div>
+                  <div><label for="product-quantity">Stock initial <span class="required-mark">*</span></label><input id="product-quantity" type="number" min="0" step="1" inputmode="numeric" placeholder="Ex. 5" required></div>
+                </div>
+                <p id="product-message" class="form-message" role="status"></p>
+                <div class="form-footer"><span><span class="required-mark">*</span> Champs obligatoires</span><button class="button button-primary" type="submit">Enregistrer l'article <span aria-hidden="true">→</span></button></div>
+              </form>
+            </div>
+            <aside class="tip-card"><span class="tip-icon" aria-hidden="true">✦</span><p class="eyebrow">CONSEIL</p><h3>Un inventaire précis, c'est du temps gagné.</h3><p>Notez l'emplacement de chaque accessoire pour le retrouver facilement, même dans une vitrine bien remplie.</p><div class="tip-footer"><span class="status-dot"></span> Données enregistrées sur cet appareil</div></aside>
+          </div>
+        </section>
+        <footer class="app-footer"><span>ElectroStock <span class="period">·</span> Pensé pour les commerçants</span><span>FCFA <span class="footer-separator">/</span> 100 % hors ligne</span></footer>
+      </main>
+
+      <nav class="bottom-nav" aria-label="Navigation principale">
+        <div class="bottom-nav-inner">
+          <button class="nav-item is-active" type="button" data-tab="stock" aria-current="page"><span class="nav-icon" aria-hidden="true">▤</span><span>Stock</span></button>
+          <button class="nav-item" type="button" data-tab="movement"><span class="nav-icon" aria-hidden="true">⇄</span><span>Arrivage / Vente</span></button>
+          <button class="nav-item" type="button" data-tab="new"><span class="nav-icon" aria-hidden="true">＋</span><span>Nouvel article</span></button>
+        </div>
+      </nav>
+    </div>
+  </main>
+
+  <dialog id="seller-dialog" class="app-dialog">
+    <form id="seller-form" method="dialog" class="dialog-card">
+      <button class="dialog-close" type="button" data-close-dialog aria-label="Fermer">×</button>
+      <p class="eyebrow">OUTIL VENDEUR</p><h2>Générateur de licence</h2>
+      <p>Importez votre fichier privé vendeur, conservé hors du site, puis saisissez le code appareil. La clé privée reste dans cette page et n'est pas enregistrée.</p>
+      <label for="seller-master">Code maître</label><input id="seller-master" type="password" inputmode="numeric" autocomplete="off">
+      <div id="seller-key-area" class="hidden">
+        <label for="seller-private-key">Fichier privé vendeur (.json)</label>
+        <input id="seller-private-key" type="file" accept=".json,application/json">
+        <label for="seller-device">Code appareil</label>
+        <input id="seller-device" type="text" placeholder="ELEC-1234" autocomplete="off" spellcheck="false">
+        <label for="generated-license">Clé d'activation signée</label>
+        <textarea id="generated-license" class="license-output" rows="3" readonly></textarea>
+        <button id="copy-generated-key" class="button button-soft button-small" type="button">Copier la clé</button>
+      </div>
+      <p id="seller-message" class="form-message" role="status"></p>
+      <button id="seller-unlock" class="button button-primary button-wide" type="button">Déverrouiller</button>
+    </form>
+  </dialog>
+
+  <dialog id="edit-dialog" class="app-dialog">
+    <form id="edit-form" class="dialog-card">
+      <button class="dialog-close" type="button" data-close-dialog aria-label="Fermer">×</button>
+      <p class="eyebrow">INVENTAIRE</p><h2>Modifier l'article</h2>
+      <div class="edit-photo-row"><div class="photo-preview-wrap edit-photo-preview-wrap"><img id="edit-photo-preview" class="photo-preview hidden" alt="Aperçu de l'article"><span id="edit-photo-placeholder" class="photo-placeholder" aria-hidden="true">▧</span></div><div><label class="button button-soft upload-button" for="edit-photo">Changer la photo</label><input id="edit-photo" type="file" accept="image/*" capture="environment" hidden><button id="remove-edit-photo" class="text-button" type="button">Supprimer la photo</button></div></div>
+      <label for="edit-name">Nom de l'article</label><input id="edit-name" type="text" maxlength="100" required>
+      <label for="edit-category">Catégorie</label>
+      <div class="category-select-row"><select id="edit-category" class="product-select"></select><button class="button button-outline button-small" type="button" data-add-category>＋ Créer</button></div>
+      <label for="edit-location">Emplacement / Vitrine</label><input id="edit-location" type="text" maxlength="60">
+      <label for="edit-cost">Prix d'achat unitaire <span class="optional">FCFA · Facultatif</span></label><input id="edit-cost" type="number" min="0" step="1" inputmode="numeric">
+      <p id="edit-message" class="form-message" role="status"></p>
+      <div class="dialog-actions"><button class="button button-outline" type="button" data-close-dialog>Annuler</button><button class="button button-primary" type="submit">Enregistrer</button></div>
+    </form>
+  </dialog>
+  <dialog id="category-dialog" class="app-dialog">
+    <form id="category-form" class="dialog-card">
+      <button class="dialog-close" type="button" data-close-dialog aria-label="Fermer">×</button>
+      <p class="eyebrow">CATÉGORIE</p><h2>Créer une catégorie</h2>
+      <p>Elle sera disponible pour tous les articles de votre boutique.</p>
+      <label for="category-name">Nom de la catégorie</label>
+      <input id="category-name" type="text" maxlength="40" placeholder="Ex. Accessoires gaming" required>
+      <p id="category-message" class="form-message" role="status"></p>
+      <div class="dialog-actions"><button class="button button-outline" type="button" data-close-dialog>Annuler</button><button class="button button-primary" type="submit">Créer</button></div>
+    </form>
+  </dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="./app.js" defer></script>
+</body>
+</html>
